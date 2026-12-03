@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>好き顔9選メーカー</title>
+    <title>デレマス好き顔9選メーカー</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -80,30 +80,6 @@
       .dots .d-cool { background: var(--cool); }
       .dots .d-passion { background: var(--passion); }
       .intro p { margin: 8px 0 0; color: var(--ink-soft); font-size: 0.95rem; max-width: 44em; }
-
-      /* ---------- Brand tabs ---------- */
-      .brand-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 4px; }
-      .brand-tab {
-        border: 1.5px solid var(--line);
-        background: var(--surface);
-        color: var(--ink);
-        border-radius: 999px;
-        padding: 8px 16px;
-        font-size: 0.92rem;
-        font-weight: 700;
-        min-height: 40px;
-      }
-      .brand-tab[aria-selected="true"] {
-        background: var(--ink);
-        color: var(--bg);
-        border-color: var(--ink);
-      }
-      .brand-tab:disabled { color: var(--ink-soft); cursor: not-allowed; opacity: 0.75; }
-      .brand-tab .soon {
-        font-size: 0.68rem; font-weight: 700; margin-left: 6px;
-        background: var(--bg-soft); color: var(--ink-soft);
-        border-radius: 999px; padding: 2px 7px; vertical-align: 2px;
-      }
 
       /* ---------- Layout ---------- */
       .layout {
@@ -395,11 +371,9 @@
   <body>
     <div class="wrap">
       <header class="intro">
-        <h1>好き顔9選メーカー <span class="dots" aria-hidden="true"><i class="d-cute"></i><i class="d-cool"></i><i class="d-passion"></i></span></h1>
+        <h1>デレマス好き顔9選メーカー <span class="dots" aria-hidden="true"><i class="d-cute"></i><i class="d-cool"></i><i class="d-passion"></i></span></h1>
         <p>シンデレラガールズ190人の中から好きな顔を選んでいく、全68問の診断形式です。予選は全員が1回ずつ登場し、4人から上位2人を順位付け。決勝は1人だけを選び、最終盤は上位8人の一騎打ち。ポイントの累計であなたの好き顔9選が決まります。</p>
       </header>
-
-      <nav class="brand-tabs" id="brandTabs" aria-label="ブランド"></nav>
 
       <div class="layout">
         <div>
@@ -469,12 +443,7 @@
            zoom は拡大率）。キャラごとに保存する。
          ============================================================ */
       var BRANDS = [
-        { id: "cinderella", name: "シンデレラガールズ", ready: true },
-        { id: "765as", name: "765PRO ALLSTARS", ready: false },
-        { id: "million", name: "ミリオンライブ！", ready: false },
-        { id: "sidem", name: "SideM", ready: false },
-        { id: "shiny", name: "シャイニーカラーズ", ready: false },
-        { id: "gakuen", name: "学園アイドルマスター", ready: false }
+        { id: "cinderella", name: "シンデレラガールズ", ready: true }
       ];
 
       var ATTR_LABEL = { cute: "キュート", cool: "クール", passion: "パッション" };
@@ -1018,28 +987,6 @@
         showToast("診断が完了しました。");
       }
 
-      /* ---------- ブランドタブ ---------- */
-      function renderBrandTabs() {
-        var nav = document.getElementById("brandTabs");
-        nav.innerHTML = "";
-        BRANDS.forEach(function (b) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "brand-tab";
-          btn.textContent = b.name;
-          if (!b.ready) {
-            btn.disabled = true;
-            var s = document.createElement("span");
-            s.className = "soon";
-            s.textContent = "準備中";
-            btn.appendChild(s);
-          } else {
-            btn.setAttribute("aria-selected", b.id === state.brand ? "true" : "false");
-          }
-          nav.appendChild(btn);
-        });
-      }
-
       /* ---------- トースト ---------- */
       var toastEl = document.getElementById("toast");
       var toastTimer = null;
@@ -1096,7 +1043,6 @@
         document.getElementById("resultPanel").hidden = true;
         document.getElementById("stagePanel").hidden = false;
         document.querySelector(".mobile-bar").style.display = "";
-        renderBrandTabs();
         startRound(true);
         document.getElementById("stagePanel").scrollIntoView({ behavior: "smooth", block: "start" });
         showToast("診断を最初からやり直します。");
@@ -1123,7 +1069,6 @@
       /* ---------- 初期化 ---------- */
       state = freshState();
       undoStack = [];
-      renderBrandTabs();
       startRound(true);
     </script>
   </body>
