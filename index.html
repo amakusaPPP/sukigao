@@ -1008,7 +1008,7 @@
         BRANDS.forEach(function (b) { if (b.id === state.brand) brandName = b.name; });
         var lines = ["私の好き顔9選（" + brandName + "）"];
         top9.forEach(function (id, i) {
-          lines.push((i + 1) + ". " + byId[id].name + "（" + state.scores[id].pts + "pt）");
+          lines.push((i + 1) + ". " + byId[id].name);
         });
         lines.push("");
         lines.push("#デレマス好き顔9選");
