@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>好き顔9選メーカー</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --bg-soft: #f6f4f6;
+        --surface: #ffffff;
+        --ink: #26232a;
+        --ink-soft: #6d6875;
+        --line: #e6e1e8;
+        --primary: #e83e7e;
+        --primary-ink: #ffffff;
+        --gold: #c98a12;
+        --gold-bg: #fdf6e0;
+        --cute: #ef5b93;
+        --cute-bg: #fdeef4;
+        --cool: #3f7ec2;
+        --cool-bg: #eaf2fb;
+        --passion: #ef8f1c;
+        --passion-bg: #fdf3e3;
+        --slot-bg: #efeaf0;
+        --shadow: 0 10px 30px rgba(38, 35, 42, 0.10);
+        --radius-tile: 14px;
+        --radius-panel: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17151b;
+          --bg-soft: #1e1b24;
+          --surface: #221f2a;
+          --ink: #f2eef4;
+          --ink-soft: #a79fb2;
+          --line: #38323f;
+          --primary: #f2609a;
+          --gold-bg: #3a3013;
+          --cute-bg: #3a2230;
+          --cool-bg: #1f2f47;
+          --passion-bg: #3d2c14;
+          --slot-bg: #2b2733;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      button { font-family: inherit; cursor: pointer; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 96px; }
+
+      /* ---------- Intro ---------- */
+      .intro { padding: 10px 2px 4px; }
+      .intro h1 {
+        margin: 0;
+        font-size: clamp(1.7rem, 5vw, 2.4rem);
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      }
+      .dots { display: inline-flex; gap: 5px; }
+      .dots i { width: 13px; height: 13px; border-radius: 50%; display: block; }
+      .dots .d-cute { background: var(--cute); }
+      .dots .d-cool { background: var(--cool); }
+      .dots .d-passion { background: var(--passion); }
+      .intro p { margin: 8px 0 0; color: var(--ink-soft); font-size: 0.95rem; max-width: 44em; }
+
+      /* ---------- Brand tabs ---------- */
+      .brand-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 4px; }
+      .brand-tab {
+        border: 1.5px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 0.92rem;
+        font-weight: 700;
+        min-height: 40px;
+      }
+      .brand-tab[aria-selected="true"] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      .brand-tab:disabled { color: var(--ink-soft); cursor: not-allowed; opacity: 0.75; }
+      .brand-tab .soon {
+        font-size: 0.68rem; font-weight: 700; margin-left: 6px;
+        background: var(--bg-soft); color: var(--ink-soft);
+        border-radius: 999px; padding: 2px 7px; vertical-align: 2px;
+      }
+
+      /* ---------- Layout ---------- */
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        margin-top: 14px;
+        align-items: start;
+        max-width: 760px;
+      }
+
+      /* ---------- Stage ---------- */
+      .stage-panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-panel);
+        box-shadow: var(--shadow);
+        padding: 20px;
+      }
+      .stage-top {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; flex-wrap: wrap;
+      }
+      .phase-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-weight: 800; font-size: 0.95rem;
+        border-radius: 999px; padding: 6px 14px;
+        background: var(--bg-soft); border: 1.5px solid var(--line);
+      }
+      .phase-badge .ph-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cool); }
+      .phase-badge[data-phase="1"] .ph-dot { background: var(--primary); }
+      .phase-badge[data-phase="2"] .ph-dot { background: var(--gold); }
+      .round-label { font-weight: 800; font-size: 0.95rem; }
+      .round-label small { color: var(--ink-soft); font-weight: 700; }
+      .undo-btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 0.85rem; min-height: 38px;
+      }
+      .undo-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+      .progress-bar {
+        height: 8px; border-radius: 999px; background: var(--slot-bg);
+        margin: 14px 0 4px; overflow: hidden;
+      }
+      .progress-bar i { display: block; height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s ease; }
+      .instruction { margin: 10px 0 4px; font-size: 1.02rem; font-weight: 700; }
+      .instruction .pts { color: var(--primary); font-weight: 800; }
+      .phase-note { margin: 0 0 6px; color: var(--ink-soft); font-size: 0.85rem; }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .cards.duo { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; margin-left: auto; margin-right: auto; }
+      @media (max-width: 640px) {
+        .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .cards.duo { max-width: none; }
+      }
+      .card {
+        border: 2.5px solid var(--line);
+        background: var(--surface);
+        border-radius: var(--radius-tile);
+        padding: 0;
+        overflow: hidden;
+        text-align: center;
+        position: relative;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+        width: 100%;
+      }
+      .card:hover { transform: translateY(-2px); }
+      .card .face {
+        aspect-ratio: 1 / 1;
+        display: flex; align-items: center; justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .card .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .card .face .initial { font-size: 2.6rem; font-weight: 800; line-height: 1; }
+      .card[data-attr="cute"] .face { background: var(--cute-bg); color: var(--cute); }
+      .card[data-attr="cool"] .face { background: var(--cool-bg); color: var(--cool); }
+      .card[data-attr="passion"] .face { background: var(--passion-bg); color: var(--passion); }
+      .card .attr-tag {
+        position: absolute; left: 6px; bottom: 6px;
+        font-size: 0.62rem; font-weight: 800; letter-spacing: 0.04em;
+        background: rgba(255,255,255,0.88); color: #26232a;
+        border-radius: 999px; padding: 2px 8px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .card .attr-tag { background: rgba(23,21,27,0.85); color: var(--ink); }
+      }
+      .card .name {
+        display: block;
+        padding: 8px 4px 10px;
+        font-size: 0.9rem; font-weight: 700;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      /* 名前バーは属性カラーで色分け（顔画像には色を被せない） */
+      .card[data-attr="cute"] .name { background: var(--cute); color: #ffffff; }
+      .card[data-attr="cool"] .name { background: var(--cool); color: #ffffff; }
+      .card[data-attr="passion"] .name { background: var(--passion); color: #3a2400; }
+      .card .rank-badge {
+        position: absolute; top: 8px; left: 8px;
+        border-radius: 999px; padding: 4px 12px;
+        font-size: 0.85rem; font-weight: 800;
+        display: none; align-items: center; justify-content: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        z-index: 2; color: #fff;
+      }
+      /* 1位＝金、2位＝銀（メタリック）。決勝・最終盤の1pickも pick-1 として金で統一 */
+      .card.pick-1 { border-color: #c9a227; }
+      .card.pick-1 .rank-badge {
+        display: inline-flex;
+        background: linear-gradient(160deg, #f9e08a 0%, #e9c34a 40%, #b8860b 78%, #f3d67b 100%);
+        color: #4a3500;
+        border: 1px solid rgba(122, 84, 0, 0.45);
+      }
+      .card.pick-2 { border-color: #a7adb5; }
+      .card.pick-2 .rank-badge {
+        display: inline-flex;
+        background: linear-gradient(160deg, #fdfdfd 0%, #d4d8dd 40%, #98a0a8 78%, #e9ebee 100%);
+        color: #2f353b;
+        border: 1px solid rgba(70, 78, 86, 0.4);
+      }
+      .card.shake { animation: shake 0.3s ease; }
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-4px); }
+        75% { transform: translateX(4px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card.shake { animation: none; }
+        .card:hover { transform: none; }
+        .progress-bar i { transition: none; }
+        html { scroll-behavior: auto; }
+      }
+
+      .elim-notice {
+        display: none;
+        margin-top: 14px;
+        background: var(--gold-bg);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 0.86rem; font-weight: 700;
+      }
+      .elim-notice.show { display: block; }
+
+      .stage-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+      .btn {
+        border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink);
+        font-weight: 700; font-size: 0.9rem;
+        padding: 9px 18px; min-height: 42px;
+      }
+      .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); flex: 1 1 auto; }
+      .btn.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn:active { transform: translateY(1px); }
+      .skip-btn {
+        border: none; background: none; color: var(--ink-soft);
+        font-size: 0.85rem; font-weight: 700; text-decoration: underline;
+        min-height: 42px; padding: 9px 6px;
+      }
+
+      .howto {
+        margin-top: 22px;
+        background: var(--bg-soft);
+        border-radius: var(--radius-panel);
+        padding: 16px 18px;
+      }
+      .howto h2 { margin: 0 0 8px; font-size: 0.98rem; font-weight: 800; }
+      .howto ol { margin: 0; padding-left: 1.3em; color: var(--ink-soft); font-size: 0.88rem; }
+      .howto li { margin: 3px 0; }
+      .howto li b { color: var(--ink); }
+
+      /* ---------- Result ---------- */
+      .result-panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-panel);
+        box-shadow: var(--shadow);
+        padding: 20px;
+      }
+      .result-panel h2 { margin: 0 0 2px; font-size: 1.25rem; font-weight: 800; }
+      .result-sub { margin: 0 0 14px; color: var(--ink-soft); font-size: 0.9rem; }
+      .board {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+        background: var(--bg-soft);
+        border-radius: 14px;
+        padding: 6px;
+        max-width: 520px;
+      }
+      .board-head {
+        grid-column: 1 / -1;
+        text-align: center;
+        font-weight: 800; font-size: 0.95rem;
+        padding: 6px 0 2px;
+        letter-spacing: 0.06em;
+      }
+      .slot {
+        aspect-ratio: 1 / 1;
+        border-radius: 9px;
+        background: var(--slot-bg);
+        position: relative;
+        overflow: hidden;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .slot .face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .slot .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .slot .face .initial { font-size: 1.9rem; font-weight: 800; }
+      .slot[data-attr="cute"] .face { background: var(--cute-bg); color: var(--cute); }
+      .slot[data-attr="cool"] .face { background: var(--cool-bg); color: var(--cool); }
+      .slot[data-attr="passion"] .face { background: var(--passion-bg); color: var(--passion); }
+      .slot .slot-rank {
+        position: absolute; top: 5px; left: 5px; z-index: 2;
+        width: 24px; height: 24px; border-radius: 50%;
+        background: var(--primary); color: var(--primary-ink);
+        font-size: 0.8rem; font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      }
+      .slot .slot-name {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        font-size: 0.68rem; font-weight: 700; text-align: center;
+        padding: 12px 2px 3px;
+        background: linear-gradient(to top, rgba(20,16,24,0.72), rgba(20,16,24,0));
+        color: #fff;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .result-list { list-style: none; margin: 16px 0 0; padding: 0; max-width: 520px; }
+      .result-list li {
+        display: flex; align-items: baseline; gap: 8px;
+        padding: 6px 8px; border-radius: 8px; font-size: 0.92rem;
+      }
+      .result-list li:nth-child(odd) { background: var(--bg-soft); }
+      .result-list .s-rank { font-weight: 800; width: 1.6em; text-align: right; flex: none; }
+      .result-list .s-name { flex: 1 1 auto; font-weight: 700; }
+      .result-list .s-detail { color: var(--ink-soft); font-size: 0.8rem; flex: none; }
+      .result-list .s-pts { font-weight: 800; color: var(--primary); flex: none; }
+      .result-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; max-width: 520px; }
+      .share-text-label { display: block; margin: 18px 0 6px; font-size: 0.85rem; font-weight: 800; }
+      .share-text {
+        width: 100%; max-width: 520px;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        background: var(--bg-soft);
+        color: var(--ink);
+        font-family: inherit; font-size: 0.88rem; line-height: 1.6;
+        padding: 10px 12px;
+        resize: vertical;
+      }
+      .share-note { font-size: 0.78rem; color: var(--ink-soft); margin: 6px 0 0; }
+
+      /* ---------- Mobile bottom bar ---------- */
+      .mobile-bar {
+        display: none;
+        position: fixed; left: 0; right: 0; bottom: 0;
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        align-items: center; justify-content: space-between; gap: 12px;
+        z-index: 20;
+      }
+      @media (max-width: 860px) { .mobile-bar { display: flex; } }
+      .mobile-bar .mb-count { font-weight: 800; font-size: 0.95rem; }
+      .mobile-bar .mb-count small { color: var(--ink-soft); font-weight: 700; }
+      .mobile-bar button {
+        background: var(--primary); color: var(--primary-ink);
+        border: none; border-radius: 999px;
+        font-weight: 800; font-size: 0.92rem;
+        padding: 10px 22px; min-height: 44px;
+      }
+      .mobile-bar button:disabled { opacity: 0.45; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 84px;
+        transform: translateX(-50%) translateY(16px);
+        background: var(--ink); color: var(--bg);
+        border-radius: 999px; padding: 10px 20px;
+        font-size: 0.88rem; font-weight: 700;
+        opacity: 0; pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 30; max-width: calc(100vw - 32px); text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (min-width: 861px) { .toast { bottom: 28px; } }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="intro">
+        <h1>好き顔9選メーカー <span class="dots" aria-hidden="true"><i class="d-cute"></i><i class="d-cool"></i><i class="d-passion"></i></span></h1>
+        <p>シンデレラガールズ190人の中から好きな顔を選んでいく、全68問の診断形式です。予選は全員が1回ずつ登場し、4人から上位2人を順位付け。決勝は1人だけを選び、最終盤は上位8人の一騎打ち。ポイントの累計であなたの好き顔9選が決まります。</p>
+      </header>
+
+      <nav class="brand-tabs" id="brandTabs" aria-label="ブランド"></nav>
+
+      <div class="layout">
+        <div>
+          <section class="stage-panel" id="stagePanel" aria-labelledby="stageTitle">
+            <h2 id="stageTitle" hidden>診断</h2>
+            <div class="stage-top">
+              <span class="phase-badge" id="phaseBadge"><span class="ph-dot"></span><span id="phaseName">予選</span></span>
+              <span class="round-label" id="roundLabel"></span>
+              <button type="button" class="undo-btn" id="undoBtn">1問戻る</button>
+            </div>
+            <div class="progress-bar" aria-hidden="true"><i id="progressFill"></i></div>
+            <p class="instruction" id="instruction"></p>
+            <p class="phase-note" id="phaseNote"></p>
+            <div class="cards" id="cards"></div>
+            <div class="stage-actions">
+              <button type="button" class="btn primary" id="confirmBtn">決定して次へ</button>
+              <button type="button" class="btn" id="clearPickBtn">選び直す</button>
+              <button type="button" class="skip-btn" id="skipBtn">好きな顔がいない(スキップ)</button>
+            </div>
+          </section>
+
+          <section class="result-panel" id="resultPanel" aria-labelledby="resultTitle" hidden>
+            <h2 id="resultTitle">あなたの好き顔9選</h2>
+            <p class="result-sub" id="resultSub"></p>
+            <div class="board" id="board">
+              <div class="board-head">私の好き顔9選</div>
+            </div>
+            <ol class="result-list" id="resultList"></ol>
+            <div class="result-actions">
+              <button type="button" class="btn primary" id="copyBtn">テキストをコピー</button>
+              <button type="button" class="btn" id="restartBtn">もう一度診断する</button>
+            </div>
+            <label class="share-text-label" for="shareText">シェア用テキスト</label>
+            <textarea class="share-text" id="shareText" rows="8" readonly></textarea>
+            <p class="share-note">結果の共有はこのテキスト形式です。画像としての保存・共有は行いません。</p>
+          </section>
+
+          <section class="howto" aria-labelledby="howtoTitle">
+            <h2 id="howtoTitle">進み方とポイント</h2>
+            <ol>
+              <li><b>予選（全48問）</b>：190人全員が必ず1回登場します。4人（組によっては3人）から好きな顔を2人、好きな順にタップ。1位＝<b>2pt</b>、2位＝<b>1pt</b>。</li>
+              <li><b>決勝（全15問）</b>：ポイント上位の候補から4人が表示されます。一番好きな顔を1人だけ選択。1位＝<b>2pt</b>。</li>
+              <li><b>最終盤（全5問）</b>：暫定上位8人の中での2人対決。より好きな顔を1人選択。1位＝<b>2pt</b>。</li>
+              <li>全68問が終わると、累計ポイントの上位9人が順位順に3×3へ並びます。同点の場合は1位の回数、次に2位の回数で順位を決めます。</li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-bar">
+      <span class="mb-count"><span id="mbRound">第1問</span> <small id="mbPhase">予選</small></span>
+      <button type="button" id="mbConfirm">決定して次へ</button>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      "use strict";
+
+      /* ============================================================
+         データ定義
+         - ブランドはパック単位で追加できる構造。新ブランドは
+           BRANDS に1行足し、CHARACTERS に brand を合わせて追加するだけ。
+         - img: 顔画像のパス（未設定なら属性色＋頭文字のプレースホルダ表示）
+         - crop: 画像を設定した際の顔切り抜き調整（x/y は object-position %、
+           zoom は拡大率）。キャラごとに保存する。
+         ============================================================ */
+      var BRANDS = [
+        { id: "cinderella", name: "シンデレラガールズ", ready: true },
+        { id: "765as", name: "765PRO ALLSTARS", ready: false },
+        { id: "million", name: "ミリオンライブ！", ready: false },
+        { id: "sidem", name: "SideM", ready: false },
+        { id: "shiny", name: "シャイニーカラーズ", ready: false },
+        { id: "gakuen", name: "学園アイドルマスター", ready: false }
+      ];
+
+      var ATTR_LABEL = { cute: "キュート", cool: "クール", passion: "パッション" };
+
+      function C(id, name, reading, attr, imgFile) {
+        return { id: id, brand: "cinderella", name: name, reading: reading, attr: attr, img: imgFile ? "assets/" + imgFile : "", crop: { x: 50, y: 50, zoom: 1 } };
+      }
+
+      var CHARACTERS = [
+        C("c000", "相川千夏", "あいかわちなつ", "cool", "000.jpg"),
+        C("c001", "愛野渚", "あいのなぎさ", "passion", "001.jpg"),
+        C("c002", "相原雪乃", "あいはらゆきの", "cute", "002.jpg"),
+        C("c003", "相葉夕美", "あいばゆみ", "passion", "003.jpg"),
+        C("c004", "赤城みりあ", "あかぎみりあ", "passion", "004.jpg"),
+        C("c005", "赤西瑛梨華", "あかにしえりか", "cute", "005.jpg"),
+        C("c006", "浅野風香", "あさのふうか", "cute", "006.jpg"),
+        C("c007", "浅利七海", "あさりななみ", "cool", "007.jpg"),
+        C("c008", "アナスタシア", "あなすたしあ", "cool", "008.jpg"),
+        C("c009", "安部菜々", "あべなな", "cute", "009.jpg"),
+        C("c010", "綾瀬穂乃香", "あやせほのか", "cool", "010.jpg"),
+        C("c011", "荒木比奈", "あらきひな", "cool", "011.jpg"),
+        C("c012", "有浦柑奈", "ありうらかんな", "cute", "012.jpg"),
+        C("c013", "安斎都", "あんざいみやこ", "cute", "013.jpg"),
+        C("c014", "五十嵐響子", "いがらしきょうこ", "cute", "014.jpg"),
+        C("c015", "池袋晶葉", "いけぶくろあきは", "cute", "015.jpg"),
+        C("c016", "伊集院惠", "いじゅういんめぐみ", "cool", "016.jpg"),
+        C("c017", "一ノ瀬志希", "いちのせしき", "cute", "017.jpg"),
+        C("c018", "市原仁奈", "いちはらにな", "passion", "018.jpg"),
+        C("c019", "イヴ・サンタクロース", "いゔ・さんたくろーす", "passion", "019.jpg"),
+        C("c020", "今井加奈", "いまいかな", "cute", "020.jpg"),
+        C("c021", "井村雪菜", "いむらせつな", "cute", "021.jpg"),
+        C("c022", "上田鈴帆", "うえだすずほ", "passion", "022.jpg"),
+        C("c023", "氏家むつみ", "うじいえむつみ", "cool", "023.jpg"),
+        C("c024", "梅木音葉", "うめきおとは", "cool", "024.jpg"),
+        C("c025", "江上椿", "えがみつばき", "cute", "025.jpg"),
+        C("c026", "衛藤美紗希", "えとうみさき", "passion", "026.jpg"),
+        C("c027", "海老原菜帆", "えびはらなほ", "passion", "027.jpg"),
+        C("c028", "及川雫", "おいかわしずく", "passion", "028.jpg"),
+        C("c029", "大石泉", "おおいしいずみ", "cool", "029.jpg"),
+        C("c030", "太田優", "おおたゆう", "cute", "030.jpg"),
+        C("c031", "大槻唯", "おおつきゆい", "passion", "031.jpg"),
+        C("c032", "大西由里子", "おおにしゆりこ", "cute", "032.jpg"),
+        C("c033", "大沼くるみ", "おおぬまくるみ", "cute", "033.jpg"),
+        C("c034", "大原みちる", "おおはらみちる", "cute", "034.jpg"),
+        C("c035", "岡崎泰葉", "おかざきやすは", "cool", "035.jpg"),
+        C("c036", "緒方智絵里", "おがたちえり", "cute", "036.jpg"),
+        C("c037", "奥山沙織", "おくやまさおり", "cute", "037.jpg"),
+        C("c038", "乙倉悠貴", "おとくらゆうき", "cute", "038.jpg"),
+        C("c039", "片桐早苗", "かたぎりさなえ", "passion", "039.jpg"),
+        C("c040", "上条春菜", "かみじょうはるな", "cool", "040.jpg"),
+        C("c041", "神谷奈緒", "かみやなお", "cool", "041.jpg"),
+        C("c042", "川島瑞樹", "かわしまみずき", "cool", "042.jpg"),
+        C("c043", "神崎蘭子", "かんざきらんこ", "cool", "043.jpg"),
+        C("c044", "岸部彩華", "きしべあやか", "cool", "044.jpg"),
+        C("c045", "喜多日菜子", "きたひなこ", "passion", "045.jpg"),
+        C("c046", "北川真尋", "きたがわまひろ", "passion", "046.jpg"),
+        C("c047", "喜多見柚", "きたみゆず", "passion", "047.jpg"),
+        C("c048", "木場真奈美", "きばまなみ", "cool", "048.jpg"),
+        C("c049", "木村夏樹", "きむらなつき", "passion", "049.jpg"),
+        C("c050", "キャシー・グラハム", "きゃしー・ぐらはむ", "passion", "050.jpg"),
+        C("c051", "桐野アヤ", "きりのあや", "cool", "051.jpg"),
+        C("c052", "桐生つかさ", "きりゅうつかさ", "cool", "052.jpg"),
+        C("c053", "日下部若葉", "くさかべわかば", "cute", "053.jpg"),
+        C("c054", "工藤忍", "くどうしのぶ", "cute", "054.jpg"),
+        C("c055", "クラリス", "くらりす", "cute", "055.jpg"),
+        C("c056", "栗原ネネ", "くりはらねね", "cute", "056.jpg"),
+        C("c057", "黒川千秋", "くろかわちあき", "cool", "057.jpg"),
+        C("c058", "黒埼ちとせ", "くろさきちとせ", "cute", "058.jpg"),
+        C("c059", "ケイト", "けいと", "cool", "059.jpg"),
+        C("c060", "古賀小春", "こがこはる", "cute", "060.jpg"),
+        C("c061", "輿水幸子", "こしみずさちこ", "cute", "061.jpg"),
+        C("c062", "小関麗奈", "こせきれいな", "passion", "062.jpg"),
+        C("c063", "小早川紗枝", "こばやかわさえ", "cute", "063.jpg"),
+        C("c064", "小日向美穂", "こひなたみほ", "cute", "064.jpg"),
+        C("c065", "小松伊吹", "こまついぶき", "passion", "065.jpg"),
+        C("c066", "小室千奈美", "こむろちなみ", "cool", "066.jpg"),
+        C("c067", "西園寺琴歌", "さいおんじことか", "cute", "067.jpg"),
+        C("c068", "財前時子", "ざいぜんときこ", "passion", "068.jpg"),
+        C("c069", "斉藤洋子", "さいとうようこ", "passion", "069.jpg"),
+        C("c070", "冴島清美", "さえじまきよみ", "passion", "070.jpg"),
+        C("c071", "榊原里美", "さかきばらさとみ", "cute", "071.jpg"),
+        C("c072", "鷺沢文香", "さぎさわふみか", "cool", "072.jpg"),
+        C("c073", "佐久間まゆ", "さくままゆ", "cute", "073.jpg"),
+        C("c074", "櫻井桃華", "さくらいももか", "cute", "074.jpg"),
+        C("c075", "佐々木千枝", "ささきちえ", "cool", "075.jpg"),
+        C("c076", "佐城雪美", "さじょうゆきみ", "cool", "076.jpg"),
+        C("c077", "佐藤心", "さとうしん", "passion", "077.jpg"),
+        C("c078", "沢田麻理菜", "さわだまりな", "passion", "078.jpg"),
+        C("c079", "椎名法子", "しいなのりこ", "cute", "079.jpg"),
+        C("c080", "塩見周子", "しおみしゅうこ", "cool", "080.jpg"),
+        C("c081", "篠原礼", "しのはられい", "cool", "081.jpg"),
+        C("c082", "渋谷凛", "しぶやりん", "cool", "082.jpg"),
+        C("c083", "島村卯月", "しまむらうづき", "cute", "083.jpg"),
+        C("c084", "首藤葵", "しゅとうあおい", "passion", "084.jpg"),
+        C("c085", "白菊ほたる", "しらぎくほたる", "cute", "085.jpg"),
+        C("c086", "白坂小梅", "しらさかこうめ", "cool", "086.jpg"),
+        C("c087", "白雪千夜", "しらゆきちよ", "cute", "087.jpg"),
+        C("c088", "城ヶ崎美嘉", "じょうがさきみか", "passion", "088.jpg"),
+        C("c089", "城ヶ崎莉嘉", "じょうがさきりか", "passion", "089.jpg"),
+        C("c090", "杉坂海", "すぎさかうみ", "passion", "090.jpg"),
+        C("c091", "涼宮星花", "すずみやせいか", "cute", "091.jpg"),
+        C("c092", "砂塚あきら", "すなづかあきら", "cool", "092.jpg"),
+        C("c093", "関裕美", "せきひろみ", "cute", "093.jpg"),
+        C("c094", "瀬名詩織", "せなしおり", "cool", "094.jpg"),
+        C("c095", "仙崎恵磨", "せんざきえま", "passion", "095.jpg"),
+        C("c096", "相馬夏美", "そうまなつみ", "passion", "096.jpg"),
+        C("c097", "高垣楓", "たかがきかえで", "cool", "097.jpg"),
+        C("c098", "高橋礼子", "たかはしれいこ", "cool", "098.jpg"),
+        C("c099", "鷹富士茄子", "たかふじかこ", "cool", "099.jpg"),
+        C("c100", "高峯のあ", "たかみねのあ", "cool", "100.jpg"),
+        C("c101", "高森藍子", "たかもりあいこ", "passion", "101.jpg"),
+        C("c102", "多田李衣菜", "ただりいな", "cool", "102.jpg"),
+        C("c103", "橘ありす", "たちばなありす", "cool", "103.jpg"),
+        C("c104", "月宮雅", "つきみやみやび", "cute", "104.jpg"),
+        C("c105", "辻野あかり", "つじのあかり", "cute", "105.jpg"),
+        C("c106", "土屋亜子", "つちやあこ", "passion", "106.jpg"),
+        C("c107", "東郷あい", "とうごうあい", "cool", "107.jpg"),
+        C("c108", "十時愛梨", "とときあいり", "passion", "108.jpg"),
+        C("c109", "道明寺歌鈴", "どうみょうじかりん", "cute", "109.jpg"),
+        C("c110", "長富蓮実", "ながとみはすみ", "cute", "110.jpg"),
+        C("c111", "中野有香", "なかのゆか", "cute", "111.jpg"),
+        C("c112", "ナターリア", "なたーりあ", "passion", "112.jpg"),
+        C("c113", "並木芽衣子", "なみきめいこ", "passion", "113.jpg"),
+        C("c114", "成宮由愛", "なるみやゆめ", "cool", "114.jpg"),
+        C("c115", "南条光", "なんじょうひかる", "passion", "115.jpg"),
+        C("c116", "難波笑美", "なんばえみ", "passion", "116.jpg"),
+        C("c117", "西川保奈美", "にしかわほなみ", "cool", "117.jpg"),
+        C("c118", "西島櫂", "にしじまかい", "passion", "118.jpg"),
+        C("c119", "新田美波", "にったみなみ", "cool", "119.jpg"),
+        C("c120", "二宮飛鳥", "にのみやあすか", "cool", "120.jpg"),
+        C("c121", "丹羽仁美", "にわひとみ", "cute", "121.jpg"),
+        C("c122", "野々村そら", "ののむらそら", "passion", "122.jpg"),
+        C("c123", "服部瞳子", "はっとりとうこ", "cool", "123.jpg"),
+        C("c124", "浜川愛結奈", "はまかわあゆな", "passion", "124.jpg"),
+        C("c125", "浜口あやめ", "はまぐちあやめ", "passion", "125.jpg"),
+        C("c126", "早坂美玲", "はやさかみれい", "cute", "126.jpg"),
+        C("c127", "速水奏", "はやみかなで", "cool", "127.jpg"),
+        C("c128", "原田美世", "はらだみよ", "cute", "128.jpg"),
+        C("c129", "柊志乃", "ひいらぎしの", "cool", "129.jpg"),
+        C("c130", "久川凪", "ひさかわなぎ", "passion", "130.jpg"),
+        C("c131", "久川颯", "ひさかわはやて", "cool", "131.jpg"),
+        C("c132", "日野茜", "ひのあかね", "passion", "132.jpg"),
+        C("c133", "姫川友紀", "ひめかわゆき", "passion", "133.jpg"),
+        C("c134", "兵藤レナ", "ひょうどうれな", "cute", "134.jpg"),
+        C("c135", "福山舞", "ふくやままい", "cute", "135.jpg"),
+        C("c136", "藤居朋", "ふじいとも", "cool", "136.jpg"),
+        C("c137", "藤本里奈", "ふじもとりな", "cute", "137.jpg"),
+        C("c138", "藤原肇", "ふじわらはじめ", "cool", "138.jpg"),
+        C("c139", "双葉杏", "ふたばあんず", "cute", "139.jpg"),
+        C("c140", "古澤頼子", "ふるさわよりこ", "cool", "140.jpg"),
+        C("c141", "ヘレン", "へれん", "cool", "141.jpg"),
+        C("c142", "北条加蓮", "ほうじょうかれん", "cool", "142.jpg"),
+        C("c143", "星輝子", "ほししょうこ", "passion", "143.jpg"),
+        C("c144", "堀裕子", "ほりゆうこ", "passion", "144.jpg"),
+        C("c145", "本田未央", "ほんだみお", "passion", "145.jpg"),
+        C("c146", "前川みく", "まえかわみく", "cute", "146.jpg"),
+        C("c147", "槙原志保", "まきはらしほ", "passion", "147.jpg"),
+        C("c148", "松尾千鶴", "まつおちづる", "cool", "148.jpg"),
+        C("c149", "松永涼", "まつながりょう", "cool", "149.jpg"),
+        C("c150", "松原早耶", "まつばらさや", "cute", "150.jpg"),
+        C("c151", "松本沙理奈", "まつもとさりな", "cool", "151.jpg"),
+        C("c152", "松山久美子", "まつやまくみこ", "passion", "152.jpg"),
+        C("c153", "的場梨沙", "まとばりさ", "passion", "153.jpg"),
+        C("c154", "間中美里", "まなかみさと", "cute", "154.jpg"),
+        C("c155", "真鍋いつき", "まなべいつき", "passion", "155.jpg"),
+        C("c156", "水木聖來", "みずきせいら", "cool", "156.jpg"),
+        C("c157", "水野翠", "みずのみどり", "cool", "157.jpg"),
+        C("c158", "水本ゆかり", "みずもとゆかり", "cute", "158.jpg"),
+        C("c159", "三船美優", "みふねみゆう", "cool", "159.jpg"),
+        C("c160", "三村かな子", "みむらかなこ", "cute", "160.jpg"),
+        C("c161", "宮本フレデリカ", "みやもとふれでりか", "cute", "161.jpg"),
+        C("c162", "三好紗南", "みよしさな", "passion", "162.jpg"),
+        C("c163", "向井拓海", "むかいたくみ", "passion", "163.jpg"),
+        C("c164", "棟方愛海", "むなかたあつみ", "cute", "164.jpg"),
+        C("c165", "村上巴", "むらかみともえ", "passion", "165.jpg"),
+        C("c166", "村松さくら", "むらまつさくら", "cute", "166.jpg"),
+        C("c167", "メアリー・コクラン", "めありー・こくらん", "passion", "167.jpg"),
+        C("c168", "望月聖", "もちづきひじり", "cool", "168.jpg"),
+        C("c169", "持田亜里沙", "もちだありさ", "cute", "169.jpg"),
+        C("c170", "桃井あずき", "ももいあずき", "cute", "170.jpg"),
+        C("c171", "森久保乃々", "もりくぼのの", "cool", "171.jpg"),
+        C("c172", "諸星きらり", "もろぼしきらり", "passion", "172.jpg"),
+        C("c173", "楊菲菲", "やおふぇいふぇい", "cute", "173.jpg"),
+        C("c174", "八神マキノ", "やがみまきの", "cool", "174.jpg"),
+        C("c175", "矢口美羽", "やぐちみう", "passion", "175.jpg"),
+        C("c176", "柳清良", "やなぎきよら", "cute", "176.jpg"),
+        C("c177", "柳瀬美由紀", "やなせみゆき", "cute", "177.jpg"),
+        C("c178", "大和亜季", "やまとあき", "cool", "178.jpg"),
+        C("c179", "結城晴", "ゆうきはる", "cool", "179.jpg"),
+        C("c180", "遊佐こずえ", "ゆさこずえ", "cute", "180.jpg"),
+        C("c181", "夢見りあむ", "ゆめみりあむ", "passion", "181.jpg"),
+        C("c182", "横山千佳", "よこやまちか", "cute", "182.jpg"),
+        C("c183", "吉岡沙紀", "よしおかさき", "cool", "183.jpg"),
+        C("c184", "依田芳乃", "よりたよしの", "passion", "184.jpg"),
+        C("c185", "ライラ", "らいら", "cool", "185.jpg"),
+        C("c186", "龍崎薫", "りゅうざきかおる", "passion", "186.jpg"),
+        C("c187", "若林智香", "わかばやしともか", "passion", "187.jpg"),
+        C("c188", "脇山珠美", "わきやまたまみ", "cool", "188.jpg"),
+        C("c189", "和久井留美", "わくいるみ", "cool", "189.jpg")
+      ];
+
+      /* ============================================================
+         診断フェーズ定義（全68問・案A）
+         phase 0 予選  : 全190人を48グループ（4人×46＋3人×2）に分割し
+                         全員が必ず1回登場 / 上位2人を順位付け（1位2pt・2位1pt）
+         phase 1 決勝  : 4人表示 / 1pick（1位2pt）。出題は「残り全問で勝ち続けても
+                         9位に届かない」キャラを除外した候補からポイント上位を優先
+         phase 2 最終盤: 暫定上位8人の中での2人対決 / 1pick（1位2pt）
+         ============================================================ */
+      var PHASES = [
+        { name: "予選", rounds: 48, show: 4, picks: 2, pts: [2, 1] },
+        { name: "決勝", rounds: 15, show: 4, picks: 1, pts: [2] },
+        { name: "最終盤", rounds: 5, show: 2, picks: 1, pts: [2] }
+      ];
+      var TOTAL_ROUNDS = PHASES.reduce(function (a, p) { return a + p.rounds; }, 0);
+      var MAX_PER_ROUND = 2; /* 1問で獲得できる最大ポイント（除外判定に使用） */
+      var FINALS_POOL = 20; /* 決勝の出題候補とするポイント上位の人数 */
+      var FINALIST_POOL = 8; /* 最終盤で対戦する上位の人数 */
+      var TOP_N = 9;
+
+      var byId = {};
+      CHARACTERS.forEach(function (c) { byId[c.id] = c; });
+
+      var state = null;
+
+      function brandCharacters() {
+        return CHARACTERS.filter(function (c) { return c.brand === state.brand; });
+      }
+
+      /* 予選のグループ分け：全員をシャッフルして48グループに分割
+         （4人×46グループ＋3人×2グループ＝190人）。3人のグループの
+         位置もランダムにする。 */
+      function buildQualGroups(ids) {
+        var shuffled = shuffle(ids.slice());
+        var sizes = [];
+        var i;
+        for (i = 0; i < 46; i++) sizes.push(4);
+        sizes.push(3); sizes.push(3);
+        shuffle(sizes);
+        var groups = [];
+        var pos = 0;
+        sizes.forEach(function (size) {
+          groups.push(shuffled.slice(pos, pos + size));
+          pos += size;
+        });
+        return groups;
+      }
+
+      function freshState() {
+        var scores = {};
+        CHARACTERS.forEach(function (c) {
+          scores[c.id] = { pts: 0, first: 0, second: 0 };
+        });
+        var brandIds = CHARACTERS.filter(function (c) { return c.brand === "cinderella"; }).map(function (c) { return c.id; });
+        return {
+          brand: "cinderella",
+          phaseIdx: 0,
+          roundInPhase: 1,      /* 1始まり */
+          globalRound: 1,       /* 1始まり */
+          scores: scores,
+          phaseApps: {},        /* 現フェーズでの登場回数 */
+          alive: brandIds.slice(),
+          qualGroups: buildQualGroups(brandIds),
+          group: [],
+          picks: [],
+          lastEliminated: [],
+          finished: false
+        };
+      }
+
+      function phase() { return PHASES[state.phaseIdx]; }
+
+      /* ---------- 順位 ---------- */
+      function compareIds(a, b) {
+        var sa = state.scores[a], sb = state.scores[b];
+        if (sb.pts !== sa.pts) return sb.pts - sa.pts;
+        if (sb.first !== sa.first) return sb.first - sa.first;
+        if (sb.second !== sa.second) return sb.second - sa.second;
+        return byId[a].reading < byId[b].reading ? -1 : 1;
+      }
+      function rankedAll() {
+        return brandCharacters().map(function (c) { return c.id; }).sort(compareIds);
+      }
+      function rankedAlive() {
+        return state.alive.slice().sort(compareIds);
+      }
+
+      /* ---------- 出題 ---------- */
+      function shuffle(arr) {
+        for (var i = arr.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+        }
+        return arr;
+      }
+
+      function drawGroup() {
+        var p = phase();
+        if (state.phaseIdx === 0) {
+          /* 予選：事前に分割した48グループを順に出題（全員が必ず1回登場）。
+             表示順だけシャッフルする。 */
+          var fixed = state.qualGroups[state.roundInPhase - 1] || [];
+          return shuffle(fixed.slice());
+        }
+        var pool;
+        if (state.phaseIdx === 2) {
+          /* 最終盤：暫定上位8人のみ */
+          pool = rankedAlive().slice(0, FINALIST_POOL);
+        } else {
+          /* 決勝：見込みなし除外後の候補から、ポイント上位を優先 */
+          pool = rankedAlive().slice(0, FINALS_POOL);
+        }
+        var n = Math.min(p.show, pool.length);
+        /* ポイント順（compareIds）に並べてから、登場回数が少ない順に
+           安定ソートし、同回数内ではポイント上位を優先して選ぶ */
+        var ordered = pool.slice().sort(compareIds);
+        ordered.sort(function (a, b) {
+          return (state.phaseApps[a] || 0) - (state.phaseApps[b] || 0);
+        });
+        var group = shuffle(ordered.slice(0, n));
+        group.forEach(function (id) {
+          state.phaseApps[id] = (state.phaseApps[id] || 0) + 1;
+        });
+        return group;
+      }
+
+      function snapshot() {
+        return JSON.parse(JSON.stringify({
+          phaseIdx: state.phaseIdx,
+          roundInPhase: state.roundInPhase,
+          globalRound: state.globalRound,
+          scores: state.scores,
+          phaseApps: state.phaseApps,
+          alive: state.alive,
+          group: state.group,
+          lastEliminated: state.lastEliminated
+        }));
+      }
+      var undoStack = [];
+
+      function startRound(pushHistory) {
+        state.group = drawGroup();
+        state.picks = [];
+        if (pushHistory) undoStack.push(snapshot());
+        renderStage();
+      }
+
+      /* ---------- 除外判定（後半のみ） ----------
+         残り全問で毎回1位（最大2pt）を取っても、すでに自分より
+         上のポイントを持つキャラが9人以上いる場合は対象外。 */
+      function computeEliminations() {
+        var remaining = TOTAL_ROUNDS - state.globalRound; /* この問を終えた後の残り問数 */
+        if (remaining < 0) remaining = 0;
+        var newly = [];
+        var aliveRanked = rankedAlive();
+        aliveRanked.forEach(function (id) {
+          var maxPossible = state.scores[id].pts + MAX_PER_ROUND * remaining;
+          var above = 0;
+          state.alive.forEach(function (other) {
+            if (other !== id && state.scores[other].pts > maxPossible) above++;
+          });
+          if (above >= TOP_N) newly.push(id);
+        });
+        if (newly.length > 0) {
+          state.alive = state.alive.filter(function (id) { return newly.indexOf(id) === -1; });
+        }
+        state.lastEliminated = newly;
+        return newly;
+      }
+
+      /* ---------- 回答処理 ---------- */
+      function advance(scored) {
+        if (scored) {
+          var p = phase();
+          state.picks.forEach(function (id, i) {
+            state.scores[id].pts += p.pts[i];
+            if (i === 0) state.scores[id].first++;
+            if (i === 1) state.scores[id].second++;
+          });
+        }
+        if (state.phaseIdx >= 1) computeEliminations();
+        else state.lastEliminated = [];
+
+        if (state.globalRound >= TOTAL_ROUNDS) {
+          finishDiagnosis();
+          return;
+        }
+        state.globalRound++;
+        state.roundInPhase++;
+        if (state.roundInPhase > phase().rounds) {
+          state.phaseIdx++;
+          state.roundInPhase = 1;
+          state.phaseApps = {};
+          showToast(PHASES[state.phaseIdx].name + "に進みます。");
+        }
+        startRound(true);
+      }
+
+      function togglePick(id, cardEl) {
+        var idx = state.picks.indexOf(id);
+        if (idx >= 0) {
+          state.picks.splice(idx, 1);
+        } else {
+          if (state.picks.length >= phase().picks) {
+            if (cardEl) {
+              cardEl.classList.remove("shake");
+              void cardEl.offsetWidth;
+              cardEl.classList.add("shake");
+            }
+            showToast(phase().picks === 1 ? "選べるのは1人だけです。" : "選べるのは2人までです。タップで解除できます。");
+            return;
+          }
+          state.picks.push(id);
+        }
+        renderCards();
+        syncConfirm();
+      }
+
+      /* ---------- 描画：ステージ ---------- */
+      var cardsEl = document.getElementById("cards");
+      var confirmBtn = document.getElementById("confirmBtn");
+      var mbConfirm = document.getElementById("mbConfirm");
+
+      function faceHTML(c) {
+        if (c.img) {
+          var pos = c.crop.x + "% " + c.crop.y + "%";
+          var tf = c.crop.zoom && c.crop.zoom !== 1 ? " style=\"object-position:" + pos + "; transform: scale(" + c.crop.zoom + ")\"" : " style=\"object-position:" + pos + "\"";
+          return "<img src=\"" + c.img + "\" alt=\"" + c.name + "\"" + tf + " />";
+        }
+        return "<span class=\"initial\" aria-hidden=\"true\">" + c.name.charAt(0) + "</span>";
+      }
+
+      function renderStage() {
+        var p = phase();
+        var badge = document.getElementById("phaseBadge");
+        badge.dataset.phase = state.phaseIdx;
+        document.getElementById("phaseName").textContent = p.name;
+        document.getElementById("roundLabel").innerHTML =
+          "第" + state.globalRound + "問 <small>/ 全" + TOTAL_ROUNDS + "問（あと" + (TOTAL_ROUNDS - state.globalRound) + "問）</small>";
+        document.getElementById("progressFill").style.width = ((state.globalRound - 1) / TOTAL_ROUNDS * 100) + "%";
+        document.getElementById("mbRound").textContent = "第" + state.globalRound + "問 / " + TOTAL_ROUNDS;
+        document.getElementById("mbPhase").textContent = p.name;
+
+        var inst = document.getElementById("instruction");
+        var note = document.getElementById("phaseNote");
+        if (state.phaseIdx === 0) {
+          inst.innerHTML = "好きな顔を2人、好きな順にタップしてください。<span class=\"pts\">1位＝2pt／2位＝1pt</span>";
+          note.textContent = "タップした順に1位・2位が付きます。付けた順位はもう一度タップすると解除できます。";
+        } else if (state.phaseIdx === 1) {
+          inst.innerHTML = "一番好きな顔を1人だけ選んでください。<span class=\"pts\">1位＝2pt</span>";
+          note.textContent = "選んだ顔に2ptが入ります。";
+        } else {
+          inst.innerHTML = "最終盤：2人のうち、より好きな顔を1人選んでください。<span class=\"pts\">1位＝2pt</span>";
+          note.textContent = "対戦するのは上位" + FINALIST_POOL + "人のみ。ここでの1位が最終順位を左右します。";
+        }
+
+        document.getElementById("undoBtn").disabled = undoStack.length <= 1;
+        renderCards();
+        syncConfirm();
+      }
+
+      function renderCards() {
+        var p = phase();
+        cardsEl.className = "cards" + (p.show === 2 ? " duo" : "");
+        cardsEl.innerHTML = "";
+        state.group.forEach(function (id) {
+          var c = byId[id];
+          var pickIdx = state.picks.indexOf(id);
+          var card = document.createElement("button");
+          card.type = "button";
+          card.className = "card" + (pickIdx === 0 ? " pick-1" : "") + (pickIdx === 1 ? " pick-2" : "");
+          card.dataset.attr = c.attr;
+          card.setAttribute("aria-pressed", pickIdx >= 0 ? "true" : "false");
+          card.setAttribute("aria-label", c.name + "（" + ATTR_LABEL[c.attr] + "）" + (pickIdx >= 0 ? "、" + (pickIdx + 1) + "位に選択中" : ""));
+          card.innerHTML =
+            "<span class=\"rank-badge\">" + (pickIdx >= 0 ? (pickIdx + 1) + "位" : "") + "</span>" +
+            "<span class=\"face\">" + faceHTML(c) +
+            "<span class=\"attr-tag\">" + ATTR_LABEL[c.attr] + "</span></span>" +
+            "<span class=\"name\">" + c.name + "</span>";
+          card.addEventListener("click", function () { togglePick(id, card); });
+          cardsEl.appendChild(card);
+        });
+      }
+
+      function syncConfirm() {
+        var ok = state && !state.finished && state.picks.length === phase().picks;
+        confirmBtn.disabled = !ok;
+        mbConfirm.disabled = !ok;
+      }
+
+      /* ---------- 結果 ---------- */
+      function finishDiagnosis() {
+        state.finished = true;
+        document.getElementById("stagePanel").hidden = true;
+        document.querySelector(".mobile-bar").style.display = "none";
+        var panel = document.getElementById("resultPanel");
+        panel.hidden = false;
+
+        var top9 = rankedAll().slice(0, TOP_N);
+        var board = document.getElementById("board");
+        board.querySelectorAll(".slot").forEach(function (s) { s.remove(); });
+        top9.forEach(function (id, i) {
+          var c = byId[id];
+          var slot = document.createElement("div");
+          slot.className = "slot";
+          slot.dataset.attr = c.attr;
+          slot.innerHTML =
+            "<span class=\"face\">" + faceHTML(c) + "</span>" +
+            "<span class=\"slot-rank\">" + (i + 1) + "</span>" +
+            "<span class=\"slot-name\">" + c.name + "</span>";
+          board.appendChild(slot);
+        });
+
+        document.getElementById("resultSub").textContent =
+          "全" + TOTAL_ROUNDS + "問のポイント累計で決まった、あなたの好き顔9選です。";
+
+        var rl = document.getElementById("resultList");
+        rl.innerHTML = "";
+        top9.forEach(function (id, i) {
+          var s = state.scores[id];
+          var li = document.createElement("li");
+          li.innerHTML =
+            "<span class=\"s-rank\">" + (i + 1) + "</span>" +
+            "<span class=\"s-name\">" + byId[id].name + "</span>" +
+            "<span class=\"s-detail\">1位" + s.first + "回・2位" + s.second + "回</span>" +
+            "<span class=\"s-pts\">" + s.pts + "pt</span>";
+          rl.appendChild(li);
+        });
+
+        var brandName = "";
+        BRANDS.forEach(function (b) { if (b.id === state.brand) brandName = b.name; });
+        var lines = ["私の好き顔9選（" + brandName + "）"];
+        top9.forEach(function (id, i) {
+          lines.push((i + 1) + ". " + byId[id].name + "（" + state.scores[id].pts + "pt）");
+        });
+        lines.push("");
+        lines.push("#デレマス好き顔9選");
+        document.getElementById("shareText").value = lines.join("\n");
+
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast("診断が完了しました。");
+      }
+
+      /* ---------- ブランドタブ ---------- */
+      function renderBrandTabs() {
+        var nav = document.getElementById("brandTabs");
+        nav.innerHTML = "";
+        BRANDS.forEach(function (b) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "brand-tab";
+          btn.textContent = b.name;
+          if (!b.ready) {
+            btn.disabled = true;
+            var s = document.createElement("span");
+            s.className = "soon";
+            s.textContent = "準備中";
+            btn.appendChild(s);
+          } else {
+            btn.setAttribute("aria-selected", b.id === state.brand ? "true" : "false");
+          }
+          nav.appendChild(btn);
+        });
+      }
+
+      /* ---------- トースト ---------- */
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+      }
+
+      /* ---------- アクション ---------- */
+      function doConfirm() {
+        if (state.finished || state.picks.length !== phase().picks) return;
+        advance(true);
+      }
+      confirmBtn.addEventListener("click", doConfirm);
+      mbConfirm.addEventListener("click", doConfirm);
+
+      document.getElementById("clearPickBtn").addEventListener("click", function () {
+        state.picks = [];
+        renderCards();
+        syncConfirm();
+      });
+
+      document.getElementById("skipBtn").addEventListener("click", function () {
+        if (state.finished) return;
+        state.picks = [];
+        advance(false);
+        showToast("この組はスキップしました（ポイントなし）。");
+      });
+
+      document.getElementById("undoBtn").addEventListener("click", function () {
+        if (undoStack.length <= 1 || state.finished) return;
+        undoStack.pop();
+        var snap = undoStack[undoStack.length - 1];
+        state.phaseIdx = snap.phaseIdx;
+        state.roundInPhase = snap.roundInPhase;
+        state.globalRound = snap.globalRound;
+        state.scores = JSON.parse(JSON.stringify(snap.scores));
+        state.phaseApps = JSON.parse(JSON.stringify(snap.phaseApps));
+        state.alive = snap.alive.slice();
+        state.group = snap.group.slice();
+        state.lastEliminated = snap.lastEliminated.slice();
+        state.picks = [];
+        renderStage();
+        showToast("1問戻りました。");
+      });
+
+      document.getElementById("restartBtn").addEventListener("click", function () {
+        var brand = state.brand;
+        state = freshState();
+        state.brand = brand;
+        undoStack = [];
+        document.getElementById("resultPanel").hidden = true;
+        document.getElementById("stagePanel").hidden = false;
+        document.querySelector(".mobile-bar").style.display = "";
+        renderBrandTabs();
+        startRound(true);
+        document.getElementById("stagePanel").scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast("診断を最初からやり直します。");
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        var shareEl = document.getElementById("shareText");
+        var text = shareEl.value;
+        function done() { showToast("シェア用テキストをコピーしました。"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(); });
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          shareEl.removeAttribute("readonly");
+          shareEl.select();
+          try { document.execCommand("copy"); done(); }
+          catch (e) { showToast("コピーできませんでした。テキストを長押しで選択してください。"); }
+          shareEl.setAttribute("readonly", "");
+        }
+      });
+
+      /* ---------- 初期化 ---------- */
+      state = freshState();
+      undoStack = [];
+      renderBrandTabs();
+      startRound(true);
+    </script>
+  </body>
+</html>
