@@ -464,8 +464,14 @@
 
       var ATTR_LABEL = { cute: "キュート", cool: "クール", passion: "パッション" };
 
+      /* 画像の版番号（キャッシュバスティング用）。
+         画像ファイルを差し替えたら、この数値を1つ上げること。
+         全画像の参照URLが ?v=版番号 に切り替わり、見る側のブラウザが
+         古いキャッシュを使わず新しい画像を取りに行く。 */
+      var IMG_VERSION = 2;
+
       function C(id, name, reading, attr, imgFile) {
-        return { id: id, brand: "cinderella", name: name, reading: reading, attr: attr, img: imgFile ? "assets/" + imgFile : "", crop: { x: 50, y: 50, zoom: 1 } };
+        return { id: id, brand: "cinderella", name: name, reading: reading, attr: attr, img: imgFile ? "assets/" + imgFile + "?v=" + IMG_VERSION : "", crop: { x: 50, y: 50, zoom: 1 } };
       }
 
       var CHARACTERS = [
