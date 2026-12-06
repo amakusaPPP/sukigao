@@ -32,6 +32,9 @@
         --shadow: 0 10px 30px rgba(38, 35, 42, 0.10);
         --radius-tile: 14px;
         --radius-panel: 20px;
+        /* visualViewport から算出した「見えている領域の下端」と
+           レイアウト下端との差。JS が更新し、未対応環境では 0px のまま */
+        --vv-bottom: 0px;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -348,14 +351,19 @@
       /* ---------- Mobile bottom bar ---------- */
       .mobile-bar {
         display: none;
-        position: fixed; left: 0; right: 0; bottom: 0;
+        position: fixed; left: 0; right: 0; bottom: var(--vv-bottom, 0px);
         background: var(--surface);
         border-top: 1px solid var(--line);
-        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
         align-items: center; justify-content: space-between; gap: 12px;
         z-index: 20;
       }
-      @media (max-width: 860px) { .mobile-bar { display: flex; } }
+      @media (max-width: 860px) {
+        .mobile-bar { display: flex; }
+        /* 固定バーの高さ＋持ち上がり分（--vv-bottom）＋余裕を末尾に確保し、
+           フッター最終行までバーの裏に隠れずスクロールで表示できるようにする */
+        .wrap { padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px) + var(--vv-bottom, 0px)); }
+      }
       .mobile-bar .mb-count { font-weight: 800; font-size: 0.95rem; }
       .mobile-bar .mb-count small { color: var(--ink-soft); font-weight: 700; }
       .mobile-bar button {
@@ -367,7 +375,7 @@
       .mobile-bar button:disabled { opacity: 0.45; }
 
       .toast {
-        position: fixed; left: 50%; bottom: 84px;
+        position: fixed; left: 50%; bottom: calc(84px + var(--vv-bottom, 0px));
         transform: translateX(-50%) translateY(16px);
         background: var(--ink); color: var(--bg);
         border-radius: 999px; padding: 10px 20px;
@@ -471,7 +479,7 @@
          画像ファイルを差し替えたら、この数値を1つ上げること。
          全画像の参照URLが ?v=版番号 に切り替わり、見る側のブラウザが
          古いキャッシュを使わず新しい画像を取りに行く。 */
-      var IMG_VERSION = 5;
+      var IMG_VERSION = 6;
 
       function C(id, name, reading, attr, imgFile) {
         return { id: id, brand: "cinderella", name: name, reading: reading, attr: attr, img: imgFile ? "assets/" + imgFile + "?v=" + IMG_VERSION : "", crop: { x: 50, y: 50, zoom: 1 } };
@@ -1091,6 +1099,33 @@
           shareEl.setAttribute("readonly", "");
         }
       });
+
+      /* ---------- 下部固定バーの表示位置調整 ----------
+         Xアプリ内ブラウザ（WKWebView系）などでは、アプリ側のツールバーが
+         画面下部に重なり、position: fixed; bottom: 0 のバーがその裏に
+         隠れてしまうことがある。visualViewport で「実際に見えている
+         領域」の下端を求め、その位置にバーが来るよう bottom をずらす。
+         あわせて CSS 変数 --vv-bottom にも同じ値を入れ、ページ末尾の
+         下部余白とトースト位置を持ち上がり分だけ広げる。
+         visualViewport が使えない環境では何もせず、従来どおり
+         bottom: 0（--vv-bottom: 0px）で動作する。 */
+      (function () {
+        var vv = window.visualViewport;
+        if (!vv) return;
+        var bar = document.querySelector(".mobile-bar");
+        function updateBarPosition() {
+          var offset = window.innerHeight - vv.height - vv.offsetTop;
+          if (!isFinite(offset) || offset < 0) offset = 0;
+          offset = Math.round(offset);
+          document.documentElement.style.setProperty("--vv-bottom", offset + "px");
+          if (bar) bar.style.bottom = offset + "px";
+        }
+        vv.addEventListener("resize", updateBarPosition);
+        vv.addEventListener("scroll", updateBarPosition);
+        window.addEventListener("resize", updateBarPosition);
+        window.addEventListener("orientationchange", updateBarPosition);
+        updateBarPosition();
+      })();
 
       /* ---------- 初期化 ---------- */
       state = freshState();
