@@ -91,6 +91,8 @@
       }
       .site-footer p { margin: 0; }
       .site-footer p + p { margin-top: 4px; }
+      .site-footer .creator { font-size: 0.68rem; opacity: 0.8; }
+      .site-footer .creator a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
       /* ---------- Layout ---------- */
       .layout {
@@ -437,6 +439,7 @@
       <footer class="site-footer">
         <p><strong>本ツールは非公式のファン制作ツールであり、公式とは関係ありません。</strong></p>
         <p>本ツールで使用しているキャラクター・イラストの著作権は ©Bandai Namco Entertainment Inc. に帰属します。</p>
+        <p class="creator">制作：アマクサ（<a href="https://x.com/EkvmHq" target="_blank" rel="noopener noreferrer">@EkvmHq</a>）</p>
       </footer>
     </div>
 
@@ -468,7 +471,7 @@
          画像ファイルを差し替えたら、この数値を1つ上げること。
          全画像の参照URLが ?v=版番号 に切り替わり、見る側のブラウザが
          古いキャッシュを使わず新しい画像を取りに行く。 */
-      var IMG_VERSION = 4;
+      var IMG_VERSION = 5;
 
       function C(id, name, reading, attr, imgFile) {
         return { id: id, brand: "cinderella", name: name, reading: reading, attr: attr, img: imgFile ? "assets/" + imgFile + "?v=" + IMG_VERSION : "", crop: { x: 50, y: 50, zoom: 1 } };
@@ -1002,6 +1005,7 @@
           lines.push((i + 1) + ". " + byId[id].name);
         });
         lines.push("");
+        lines.push("https://amakusappp.github.io/sukigao/");
         lines.push("#デレマス好き顔9選");
         document.getElementById("shareText").value = lines.join("\n");
 
